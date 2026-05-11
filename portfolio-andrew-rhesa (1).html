@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andrew Rhesa Cahyono – Fotografer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* =========================================================
+       PANDUAN EDIT:
+       Cari komentar [EDIT] untuk menemukan bagian yang bisa diubah.
+       Contoh: nama, kota, deskripsi, nomor HP, sosial media, dll.
+    ========================================================= */
+
+    :root {
+      --cream:   #f5f0e8;
+      --warm:    #e8ddd0;
+      --sand:    #c9b89a;
+      --brown:   #7a5c3e;
+      --dark:    #1a1410;
+      --gold:    #b89a6a;
+      --text:    #3a2e26;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      background: rgba(245,240,232,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,184,154,0.3);
+      transition: all 0.4s ease;
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--brown);
+    }
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--brown);
+      max-width: 38ch;
+      margin-bottom: 2.8rem;
+    }
+    /* [EDIT] Ganti teks tagline di bagian hero-tagline di HTML */
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--dark);
+      color: var(--cream);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, gap 0.3s;
+      width: fit-content;
+    }
+    .hero-cta:hover { background: var(--brown); gap: 1.2rem; }
+    .hero-cta .arrow { font-size: 1rem; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--warm);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-top: 0.2rem;
+    }
+
+    .hero-right {
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 50%, rgba(122,92,62,0.15) 100%);
+    }
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--sand);
+    }
+    .hero-img-placeholder .cam-icon {
+      font-size: 4rem;
+      opacity: 0.4;
+    }
+    .hero-img-placeholder p {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+    /* UNTUK GANTI FOTO HERO:
+       Hapus div.hero-img-placeholder dan tambahkan:
+       <img src="FOTO_KAMU.jpg" style="width:100%;height:100%;object-fit:cover;">
+    */
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 7rem 5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+    }
+    .about-text h2 em { font-style: italic; color: var(--gold); }
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 1.2rem;
+    }
+    /* [EDIT] Ganti teks paragraf About di sini */
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-box {
+      background: var(--brown);
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sand);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      position: relative;
+    }
+    .about-img-box::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem;
+      border: 1px solid rgba(201,184,154,0.2);
+      z-index: -1;
+    }
+    /* UNTUK GANTI FOTO ABOUT:
+       Hapus konten dalam .about-img-box dan tambahkan:
+       <img src="FOTO_PROFIL.jpg" style="width:100%;height:100%;object-fit:cover;">
+    */
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 7rem 5rem;
+      background: var(--cream);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--brown); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--warm);
+      padding: 2.8rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      cursor: default;
+    }
+    .service-card:hover { background: var(--dark); }
+    .service-card:hover .service-num,
+    .service-card:hover .service-name,
+    .service-card:hover .service-desc { color: var(--cream); }
+    .service-card:hover .service-line { background: var(--gold); }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(122,92,62,0.2);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      transition: color 0.4s;
+    }
+    .service-line {
+      width: 2rem;
+      height: 1px;
+      background: var(--sand);
+      margin-bottom: 1.2rem;
+      transition: background 0.4s;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.9rem;
+      transition: color 0.4s;
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--brown);
+      transition: color 0.4s;
+    }
+    /* [EDIT] Ganti nama dan deskripsi layanan di setiap .service-card */
+
+    /* ── PORTFOLIO GALLERY ── */
+    .portfolio {
+      padding: 7rem 5rem;
+      background: var(--dark);
+    }
+    .portfolio .section-title { color: var(--cream); }
+    .portfolio .section-eyebrow { color: var(--gold); }
+
+    .gallery-filter {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2.5rem 0 3rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: none;
+      border: 1px solid rgba(201,184,154,0.3);
+      color: rgba(245,240,232,0.6);
+      padding: 0.5rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .gallery-item {
+      aspect-ratio: 4/5;
+      background: var(--brown);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover { opacity: 0.85; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,20,16,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-overlay-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      font-style: italic;
+    }
+    .gallery-overlay-cat {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: rgba(245,240,232,0.2);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    /* UNTUK GANTI FOTO GALERI:
+       Di setiap .gallery-item, hapus .gallery-placeholder dan tambahkan:
+       <img src="FOTO.jpg" style="width:100%;height:100%;object-fit:cover;">
+    */
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 7rem 5rem;
+      background: var(--warm);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 3.5rem;
+    }
+    .testi-card {
+      background: var(--cream);
+      padding: 2.8rem;
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--dark);
+      margin-bottom: 1.8rem;
+    }
+    .testi-quote::before { content: '\201C'; font-size: 2rem; color: var(--gold); line-height: 0; vertical-align: -0.5rem; margin-right: 0.2rem; }
+    .testi-author { display: flex; align-items: center; gap: 1rem; }
+    .testi-avatar {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .testi-name { font-size: 0.88rem; font-weight: 500; color: var(--dark); }
+    .testi-event { font-size: 0.75rem; color: var(--sand); margin-top: 0.15rem; }
+    /* [EDIT] Ganti teks testimoni, nama, dan event */
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 7rem 5rem;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .contact-left h2 em { font-style: italic; color: var(--gold); }
+    .contact-left p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 2.5rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(201,184,154,0.15);
+      color: var(--cream);
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+      font-size: 0.9rem;
+    }
+    .contact-item:hover {
+      border-color: var(--gold);
+      background: rgba(184,154,106,0.08);
+    }
+    .contact-icon { font-size: 1.2rem; }
+    .contact-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sand); }
+    .contact-val { font-size: 0.9rem; color: var(--cream); margin-top: 0.1rem; }
+    /* [EDIT] Ganti info kontak: nomor HP, email, Instagram */
+
+    .contact-right {
+      padding-top: 0.5rem;
+    }
+    .booking-box {
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(201,184,154,0.15);
+      padding: 2.8rem;
+    }
+    .booking-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .booking-box p {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(201,184,154,0.2);
+      color: var(--cream);
+      padding: 0.8rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--dark); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.3s;
+    }
+    .form-submit:hover { background: var(--sand); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 5rem;
+      background: var(--dark);
+      border-top: 1px solid rgba(201,184,154,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.3);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: rgba(245,240,232,0.5);
+    }
+    /* [EDIT] Ganti tahun di footer setiap tahun */
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow  { animation: fadeUp 0.8s 0.2s both; }
+    .hero-name     { animation: fadeUp 0.8s 0.4s both; }
+    .hero-tagline  { animation: fadeUp 0.8s 0.6s both; }
+    .hero-cta      { animation: fadeUp 0.8s 0.8s both; }
+    .hero-stats    { animation: fadeUp 0.8s 1.0s both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 55vw; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .about, .contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+      .services { padding: 5rem 2rem; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+      .portfolio { padding: 5rem 2rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials { padding: 5rem 2rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAV
+     [EDIT] Ganti nama singkat di .nav-brand jika mau
+══════════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-brand">Andrew Rhesa</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#portfolio">Portofolio</a></li>
+    <li><a href="#testimonials">Ulasan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Fotografer — Malang, Jawa Timur</div>
+    <!-- [EDIT] Ganti nama atau tagline di bawah -->
+    <h1 class="hero-name">
+      Andrew Rhesa<br><em>Cahyono</em>
+    </h1>
+    <p class="hero-tagline">
+      <!-- [EDIT] Ganti kalimat tagline ini sesuai kepribadianmu -->
+      Mengabadikan momen tulus yang tak akan terulang. Dari senyum pertama di pelaminan hingga kenangan terakhir yang ingin selalu diingat.
+    </p>
+    <a href="#contact" class="hero-cta">
+      Hubungi Saya <span class="arrow">→</span>
+    </a>
+    <div class="hero-stats">
+      <!-- [EDIT] Ganti angka statistik sesuai data aslimu -->
+      <div>
+        <div class="stat-num">&lt;20</div>
+        <div class="stat-label">Proyek Selesai</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Jenis Layanan</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Dedikasi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!--
+    ╔══════════════════════════════════════════════╗
+    ║  FOTO COVER / HERO                           ║
+    ║  Ganti nama file di src="..." dengan         ║
+    ║  nama foto kamu. Simpan foto di folder       ║
+    ║  yang sama dengan index.html ini.            ║
+    ║                                              ║
+    ║  Contoh: src="cover.jpg"                     ║
+    ║  Foto terbaik: portrait/vertikal             ║
+    ╚══════════════════════════════════════════════╝
+    -->
+    <img src="foto-cover.jpg"
+         alt="Andrew Rhesa Cahyono – Fotografer Malang"
+         style="width:100%;height:100%;object-fit:cover;display:block;"
+         onerror="this.style.display='none';this.parentElement.innerHTML+='<div class=\'hero-img-placeholder\'><div class=\'cam-icon\'>📷</div><p>Letakkan foto bernama</p><p style=\'font-size:0.8rem;color:var(--gold)\'>foto-cover.jpg</p><p style=\'font-size:0.65rem;opacity:0.4\'>di folder yang sama</p></div>'">
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ABOUT
+     [EDIT] Ganti semua teks paragraf tentangmu
+══════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="about-text">
+    <h2>Halo, Saya <em>Andrew</em></h2>
+    <!-- [EDIT] Ganti paragraf-paragraf berikut dengan ceritamu sendiri -->
+    <p>
+      Saya adalah fotografer berbasis di Malang, Jawa Timur, yang bersemangat mengabadikan setiap momen penting dalam hidup Anda. Dengan mata yang peka terhadap detail dan hati yang memahami makna sebuah momen, saya berkomitmen untuk menghasilkan foto yang bukan sekadar gambar — melainkan sebuah cerita.
+    </p>
+    <p>
+      Perjalanan saya di dunia fotografi dimulai dari rasa ingin tahu yang mendalam tentang bagaimana sebuah gambar bisa menyimpan seribu emosi. Setiap sesi foto adalah kesempatan bagi saya untuk belajar, berkembang, dan memberikan yang terbaik untuk Anda.
+    </p>
+    <p>
+      <!-- [EDIT] Ini bagian filosofi atau pendekatan kerjamu -->
+      Saya percaya bahwa foto terbaik lahir dari kepercayaan dan kenyamanan. Itulah mengapa saya selalu mengutamakan komunikasi yang baik dan suasana yang santai dalam setiap sesi pemotretan.
+    </p>
+  </div>
+  <div class="about-visual">
+    <div class="about-img-box" style="padding:0;overflow:hidden;">
+      <!--
+      ╔══════════════════════════════════════════════╗
+      ║  FOTO PROFIL / ABOUT                        ║
+      ║  Ganti nama file: src="foto-profil.jpg"     ║
+      ║  Foto terbaik: portrait wajah/setengah badan║
+      ╚══════════════════════════════════════════════╝
+      -->
+      <img src="foto-profil.jpg"
+           alt="Andrew Rhesa Cahyono"
+           style="width:100%;height:100%;object-fit:cover;display:block;opacity:1;"
+           onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;color:var(--sand);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.5;\'>📷<br>foto-profil.jpg</div>'">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SERVICES
+     [EDIT] Ganti nama dan deskripsi tiap layanan
+══════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">Yang Saya Tawarkan</div>
+    <h2 class="section-title">Layanan <em>Fotografi</em></h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-line"></div>
+      <!-- [EDIT] Ganti nama dan deskripsi layanan -->
+      <div class="service-name">Foto Pre Wedding</div>
+      <p class="service-desc">
+        Mengabadikan kisah cinta Anda berdua sebelum hari istimewa tiba. Dengan konsep yang personal dan lokasi yang tepat, setiap frame menjadi kenangan indah yang akan selalu dikenang.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-line"></div>
+      <div class="service-name">Foto Pernikahan</div>
+      <p class="service-desc">
+        Mendokumentasikan hari paling bahagia dalam hidup Anda dari awal hingga akhir — dari persiapan, akad, hingga resepsi — dengan penuh dedikasi dan kepekaan.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-line"></div>
+      <div class="service-name">Dokumentasi Kegiatan</div>
+      <p class="service-desc">
+        Acara seminar, gathering, ulang tahun, wisuda, atau event lainnya — saya hadir untuk memastikan setiap momen berharga terekam dengan baik dan profesional.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-line"></div>
+      <div class="service-name">Dokumentasi Kematian</div>
+      <p class="service-desc">
+        Dengan penuh rasa hormat dan kepekaan yang tinggi, saya mendokumentasikan prosesi pemakaman dan tahlil sebagai bentuk penghormatan terakhir kepada almarhum/almarhumah.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-line"></div>
+      <div class="service-name">Foto Pribadi</div>
+      <p class="service-desc">
+        Sesi foto personal untuk kebutuhan media sosial, portofolio, atau sekadar mengabadikan diri sendiri. Juga tersedia sesi foto by request sesuai konsep yang Anda inginkan.
+      </p>
+    </div>
+
+    <!-- Baris ke-6 kosong untuk keseimbangan visual 3x2 -->
+    <div class="service-card" style="background: var(--cream); cursor:default; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-style:italic; color:var(--sand); text-align:center; line-height:1.5;">
+        Momen terbaik<br>menunggu diabadikan
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PORTFOLIO
+     [EDIT] Ganti label foto dan kategori.
+     Untuk foto asli: hapus .gallery-placeholder,
+     tambah <img src="..."> di setiap .gallery-item
+══════════════════════════════════════════════ -->
+<section class="portfolio" id="portfolio">
+  <div class="section-header">
+    <div class="section-eyebrow">Karya Saya</div>
+    <h2 class="section-title" style="color:var(--cream);">Galeri <em>Foto</em></h2>
+  </div>
+
+  <div class="gallery-filter">
+    <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+    <button class="filter-btn" onclick="filterGallery('prewed', this)">Pre Wedding</button>
+    <button class="filter-btn" onclick="filterGallery('wedding', this)">Pernikahan</button>
+    <button class="filter-btn" onclick="filterGallery('event', this)">Kegiatan</button>
+    <button class="filter-btn" onclick="filterGallery('personal', this)">Pribadi</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- ════════════════════════════════════════════════════
+         GALERI FOTO
+         Untuk setiap foto:
+         1. Simpan foto di folder yang sama dengan index.html
+         2. Ganti nama file di src="..." sesuai nama fotomu
+         3. Ganti label di gallery-overlay-label
+         Kategori (data-cat): prewed | wedding | event | funeral | personal
+    ════════════════════════════════════════════════════ -->
+
+    <!-- FOTO 1 – PRE WEDDING -->
+    <div class="gallery-item" data-cat="prewed">
+      <img src="prewed-1.jpg" alt="Pre Wedding 1"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 prewed-1.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Prewedding Outdoor</div><!-- [EDIT] judul foto -->
+        <div class="gallery-overlay-cat">Pre Wedding</div>
+      </div>
+    </div>
+
+    <!-- FOTO 2 – PERNIKAHAN -->
+    <div class="gallery-item" data-cat="wedding">
+      <img src="wedding-1.jpg" alt="Pernikahan 1"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 wedding-1.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Akad Nikah</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pernikahan</div>
+      </div>
+    </div>
+
+    <!-- FOTO 3 – PRIBADI -->
+    <div class="gallery-item" data-cat="personal">
+      <img src="personal-1.jpg" alt="Foto Pribadi 1"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 personal-1.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Portrait Session</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pribadi</div>
+      </div>
+    </div>
+
+    <!-- FOTO 4 – KEGIATAN -->
+    <div class="gallery-item" data-cat="event">
+      <img src="event-1.jpg" alt="Dokumentasi 1"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 event-1.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Wisuda Universitas</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Kegiatan</div>
+      </div>
+    </div>
+
+    <!-- FOTO 5 – PRE WEDDING 2 -->
+    <div class="gallery-item" data-cat="prewed">
+      <img src="prewed-2.jpg" alt="Pre Wedding 2"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 prewed-2.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Prewedding Indoor</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pre Wedding</div>
+      </div>
+    </div>
+
+    <!-- FOTO 6 – PERNIKAHAN 2 -->
+    <div class="gallery-item" data-cat="wedding">
+      <img src="wedding-2.jpg" alt="Pernikahan 2"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 wedding-2.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Resepsi Pernikahan</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pernikahan</div>
+      </div>
+    </div>
+
+    <!-- FOTO 7 – KEGIATAN 2 -->
+    <div class="gallery-item" data-cat="event">
+      <img src="event-2.jpg" alt="Dokumentasi 2"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 event-2.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Seminar Komunitas</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Kegiatan</div>
+      </div>
+    </div>
+
+    <!-- FOTO 8 – PRIBADI 2 -->
+    <div class="gallery-item" data-cat="personal">
+      <img src="personal-2.jpg" alt="Foto Pribadi 2"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 personal-2.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">By Request</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pribadi</div>
+      </div>
+    </div>
+
+    <!-- FOTO 9 – PRE WEDDING 3 -->
+    <div class="gallery-item" data-cat="prewed">
+      <img src="prewed-3.jpg" alt="Pre Wedding 3"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.outerHTML='<div class=\'gallery-placeholder\'>📷 prewed-3.jpg</div>'">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-label">Prewedding Taman</div><!-- [EDIT] -->
+        <div class="gallery-overlay-cat">Pre Wedding</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+     [EDIT] Ganti teks, nama, inisial, dan event
+══════════════════════════════════════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="section-eyebrow">Kata Mereka</div>
+    <h2 class="section-title">Ulasan <em>Klien</em></h2>
+  </div>
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <p class="testi-quote">
+        <!-- [EDIT] Ganti ulasan di sini -->
+        Andrew orangnya ramah dan sabar banget. Foto prewed kami hasilnya di luar ekspektasi! Lokasi dan komposisinya keren, dan prosesnya juga nyaman banget karena beliau yang guide kami.
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">RA</div><!-- [EDIT] Ganti inisial nama -->
+        <div>
+          <div class="testi-name">Rizky & Amelia</div><!-- [EDIT] Ganti nama -->
+          <div class="testi-event">Foto Pre Wedding</div><!-- [EDIT] Ganti jenis layanan -->
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <p class="testi-quote">
+        <!-- [EDIT] Ganti ulasan di sini -->
+        Dokumentasi nikahan kami lengkap banget, dari mulai akad sampai resepsi semua ke-cover. Fotonya natural, tidak kaku, dan ekspresi kami keliatan genuine. Sangat puas dengan hasilnya!
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">BP</div><!-- [EDIT] -->
+        <div>
+          <div class="testi-name">Budi & Putri</div><!-- [EDIT] -->
+          <div class="testi-event">Foto Pernikahan</div><!-- [EDIT] -->
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <p class="testi-quote">
+        <!-- [EDIT] Ganti ulasan di sini -->
+        Dipakai untuk dokumentasi acara seminar kampus kami. Hasilnya profesional, pengambilan angle-nya bagus, dan tepat waktu dalam pengiriman file. Recommended banget!
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">DN</div><!-- [EDIT] -->
+        <div>
+          <div class="testi-name">Dian N.</div><!-- [EDIT] -->
+          <div class="testi-event">Dokumentasi Kegiatan</div><!-- [EDIT] -->
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <p class="testi-quote">
+        <!-- [EDIT] Ganti ulasan di sini -->
+        Sesi foto pribadi saya hasilnya memuaskan banget! Andrew bisa bikin saya yang biasanya kaku di depan kamera jadi nyaman dan natural. Worth it banget buat portofolio saya.
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">SF</div><!-- [EDIT] -->
+        <div>
+          <div class="testi-name">Sari F.</div><!-- [EDIT] -->
+          <div class="testi-event">Foto Pribadi</div><!-- [EDIT] -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+     [EDIT] Ganti semua info kontak di bawah ini
+══════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <h2>Mari <em>Bekerja Sama</em></h2>
+    <p>
+      <!-- [EDIT] Ganti teks ajakan di sini -->
+      Tertarik untuk berkolaborasi atau punya momen yang ingin diabadikan? Hubungi saya melalui salah satu kontak di bawah ini, dan mari kita wujudkan foto impian Anda bersama.
+    </p>
+    <div class="contact-info">
+
+      <a href="https://wa.me/628XXXXXXXXXX" class="contact-item" target="_blank">
+        <!-- [EDIT] Ganti nomor WhatsApp: format +62 tanpa tanda + dan spasi -->
+        <span class="contact-icon">💬</span>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">+62 8XX XXXX XXXX</div><!-- [EDIT] Nomor HP kamu -->
+        </div>
+      </a>
+
+      <a href="mailto:email@kamu.com" class="contact-item">
+        <!-- [EDIT] Ganti email -->
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">email@kamu.com</div><!-- [EDIT] Email kamu -->
+        </div>
+      </a>
+
+      <a href="https://instagram.com/username_ig_kamu" class="contact-item" target="_blank">
+        <!-- [EDIT] Ganti username Instagram -->
+        <span class="contact-icon">📸</span>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">@username_ig_kamu</div><!-- [EDIT] IG kamu -->
+        </div>
+      </a>
+
+      <div class="contact-item" style="cursor:default;">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Lokasi</div>
+          <!-- [EDIT] Ganti kota jika pindah -->
+          <div class="contact-val">Malang, Jawa Timur</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="booking-box">
+      <h3>Booking Sekarang</h3>
+      <p>Isi formulir singkat berikut dan saya akan segera menghubungi Anda.</p>
+      <!-- Catatan: Formulir ini perlu dihubungkan ke backend/Formspree/WA untuk bisa berfungsi -->
+      <!-- [EDIT] Untuk form aktif: ganti action di tag form atau gunakan formspree.io -->
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Nama Anda"/>
+      </div>
+      <div class="form-group">
+        <label>Nomor HP / WhatsApp</label>
+        <input type="tel" placeholder="+62..."/>
+      </div>
+      <div class="form-group">
+        <label>Jenis Layanan</label>
+        <select>
+          <option value="">-- Pilih Layanan --</option>
+          <option>Foto Pre Wedding</option>
+          <option>Foto Pernikahan</option>
+          <option>Dokumentasi Kegiatan</option>
+          <option>Dokumentasi Kematian</option>
+          <option>Foto Pribadi / By Request</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tanggal / Pesan</label>
+        <textarea placeholder="Ceritakan kebutuhan Anda..."></textarea>
+      </div>
+      <button class="form-submit"
+        onclick="
+          const name = this.closest('.booking-box').querySelector('input[type=text]').value;
+          const hp   = this.closest('.booking-box').querySelector('input[type=tel]').value;
+          const svc  = this.closest('.booking-box').querySelector('select').value;
+          const msg  = this.closest('.booking-box').querySelector('textarea').value;
+          const text = encodeURIComponent('Halo Andrew, saya ' + name + ' ingin booking ' + svc + '. HP: ' + hp + '. Pesan: ' + msg);
+          window.open('https://wa.me/628XXXXXXXXXX?text=' + text, '_blank');
+          /* [EDIT] Ganti 628XXXXXXXXXX dengan nomor WA kamu (tanpa + dan spasi) */
+        ">
+        Kirim via WhatsApp →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+     [EDIT] Ganti tahun jika perlu
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">Andrew Rhesa Cahyono</div>
+  <p>© 2025 Andrew Rhesa Cahyono · Malang, Jawa Timur</p><!-- [EDIT] Tahun -->
+  <p style="font-size:0.7rem; color:rgba(245,240,232,0.2);">Fotografer · Malang</p>
+</footer>
+
+<script>
+  /* ── GALLERY FILTER ── */
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+        item.style.animation = 'fadeUp 0.4s both';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── NAV SCROLL EFFECT ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 2px 30px rgba(0,0,0,0.1)' : 'none';
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.7s both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testi-card, .gallery-item, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
